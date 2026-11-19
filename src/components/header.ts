@@ -1,0 +1,43 @@
+import menuIcon from 'lucide/icons/menu.svg?raw';
+import mark from '../assets/marca-cartografica.svg';
+import { navigation, site } from '../config/site';
+
+export function renderHeader(header: HTMLElement): void {
+  header.innerHTML = `
+    <div class="shell header-inner">
+      <a class="brand" href="#/" aria-label="${site.name} — Início">
+        <img src="${mark}" alt="" width="44" height="44" />
+        <span>${site.name}</span>
+      </a>
+      <button class="btn btn-ghost menu-button" type="button" aria-expanded="false" aria-controls="navegacao">
+        <span aria-hidden="true">${menuIcon}</span> Menu
+      </button>
+      <nav class="site-nav" id="navegacao" aria-label="Navegação principal">
+        ${navigation.map(({ path, label }) => `<a href="#${path}">${label}</a>`).join('')}
+      </nav>
+    </div>
+  `;
+
+  const button = header.querySelector<HTMLButtonElement>('.menu-button')!;
+  const nav = header.querySelector('nav')!;
+
+  const setExpanded = (expanded: boolean) => {
+    button.setAttribute('aria-expanded', String(expanded));
+    nav.classList.toggle('is-open', expanded);
+  };
+
+  button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') === 'false'));
+  nav.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      if (button.getAttribute('aria-expanded') === 'true') button.focus();
+      setExpanded(false);
+    }
+  });
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      button.focus();
+    }
+  });
+  window.matchMedia('(min-width: 48rem)').addEventListener('change', () => setExpanded(false));
+}

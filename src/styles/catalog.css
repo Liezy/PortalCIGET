@@ -1,0 +1,48 @@
+﻿.catalog { --catalog-ink: #102841; --catalog-muted: #42596a; --catalog-line: #c6d6d3; color: var(--catalog-ink); }
+.catalog h1 { font: 400 clamp(2.5rem, 6vw, 5.15rem)/1.02 Georgia, serif; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.catalog-masthead { background: #153c45; color: white; padding-block: 1.35rem clamp(2.6rem, 6vw, 5rem); }
+.catalog-masthead h1 { margin-top: clamp(1.5rem, 5vw, 3.65rem); }
+.catalog-lead { margin-top: 1rem; max-width: 56ch; font-size: clamp(1.05rem, 2vw, 1.24rem); line-height: 1.6; color: var(--catalog-muted); }
+.catalog-masthead .catalog-lead { color: #e0eee9; }
+.catalog-crumb ol { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .6rem; font-size: .875rem; }
+.catalog-crumb li + li::before { content: '/'; margin-right: .6rem; opacity: .7; }
+.catalog-crumb a { text-decoration: underline; }
+.catalog-masthead :focus-visible { outline-color: #b9ebdb; }
+.catalog-body { padding-block: 1.8rem clamp(3rem, 7vw, 6rem); }
+.catalog-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1.15rem; background: #fff; border: 1px solid var(--catalog-line); border-radius: .3rem; }
+.catalog-filters label { display: grid; flex: 1 1 13rem; gap: .35rem; font-size: .9rem; font-weight: 650; min-width: 0; }
+.catalog-filters label:first-child { flex-grow: 2; }
+.catalog-filters :is(.input, .select) { width: 100%; height: 2.75rem; border: 1px solid #879f9b; border-radius: .25rem; font-weight: 400; }
+.catalog-filters button { min-height: 2.75rem; }
+.catalog-search { position: relative; }
+.catalog-search > span { position: absolute; top: 50%; left: .75rem; translate: 0 -50%; z-index: 1; pointer-events: none; color: var(--catalog-muted); }
+.catalog-search svg, .catalog-external svg { width: 1.05rem; height: 1.05rem; }
+.catalog-search input { padding-left: 2.25rem; }
+.catalog-count { margin-block: 1.45rem .8rem; color: var(--catalog-muted); font-size: .9rem; }
+.catalog-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.catalog-card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--catalog-line); border-radius: .25rem; }
+.catalog-card img { width: 100%; aspect-ratio: 1.85; object-fit: cover; border-radius: .2rem .2rem 0 0; }
+.catalog-card-body { display: flex; flex-direction: column; flex: 1; align-items: start; gap: .65rem; padding: 1.1rem; }
+.catalog-card h2, .catalog-empty h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.23; }
+.catalog-card a { text-decoration: underline; text-decoration-color: #6b9a8f; }
+.catalog-card a:hover { color: #08665b; }
+.catalog-card-body > p:not(.catalog-label) { line-height: 1.55; color: var(--catalog-muted); }
+.catalog-label { color: #08665b; font-size: .875rem; font-weight: 700; }
+.catalog-status { margin-top: auto; padding-top: .4rem; color: var(--catalog-muted); font-size: .875rem; text-transform: capitalize; }
+.catalog-empty { padding: clamp(1.2rem, 5vw, 3.5rem); background: #fff; border: 1px solid var(--catalog-line); }
+.catalog-empty p { margin-top: .45rem; color: var(--catalog-muted); }
+.catalog-detail { padding-block: 1.5rem clamp(3rem, 8vw, 7rem); }
+.catalog-detail-grid { display: grid; align-items: start; gap: clamp(2rem, 5vw, 4rem); margin-top: clamp(2rem, 7vw, 5rem); }
+.catalog-detail h1 { margin-top: .65rem; font-size: clamp(2.4rem, 5.45vw, 4.7rem); }
+.catalog-detail figure img { width: 100%; aspect-ratio: 1.3; object-fit: cover; }
+.catalog-detail figcaption { margin-top: .5rem; font-size: .875rem; color: var(--catalog-muted); }
+.catalog-facts { display: grid; gap: .7rem; margin-top: 1.5rem; }
+.catalog-facts div { padding-top: .75rem; border-top: 1px solid var(--catalog-line); }
+.catalog-facts dt { font-weight: 700; }
+.catalog-facts dd { color: var(--catalog-muted); }
+.catalog-access { margin-top: 1.5rem; }
+.catalog-access-note { margin-top: .55rem; color: var(--catalog-muted); }
+.catalog-external { display: flex; align-items: center; gap: .35rem; margin-top: .5rem; color: var(--catalog-muted); }
+@media (min-width: 55rem) {
+  .catalog-detail-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
