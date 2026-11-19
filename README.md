@@ -21,6 +21,22 @@ npm run dev
 
 Abra o endereço exibido pelo Vite.
 
+## Teste na rede local
+
+Informe o IPv4 privado do computador que vai hospedar o portal. Por exemplo:
+
+```sh
+npm run dev:lan -- --host 192.168.0.233
+```
+
+Substitua o IP pelo endereço da sua rede e compartilhe
+`http://192.168.0.233:5173/` com quem estiver conectado à mesma rede. O mesmo
+endereço pode ser aberto no computador que hospeda o portal. Encerre com `Ctrl+C`.
+
+Se a conexão funcionar no computador que hospeda o portal, mas falhar em outro
+dispositivo, confira se a rede permite comunicação entre os dispositivos e se o
+firewall permite conexões de entrada ao Node.js na rede privada.
+
 ## Verificação e hospedagem estática
 
 ```sh
