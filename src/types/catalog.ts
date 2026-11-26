@@ -1,10 +1,18 @@
-﻿export interface CatalogItem {
+export interface ContentImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  creditUrl?: string;
+  license?: { label: string; url: string };
+}
+
+export interface CatalogItem {
   id: string;
   slug: string;
   title: string;
   category: string;
   description: string;
-  image: { src: string; alt: string };
+  image: ContentImage;
   status: 'demonstrativo' | 'disponível';
   featured: boolean;
   url?: string;

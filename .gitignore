@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .npm-cache/
+
+.vercel
+.env*
+!.env.example
+supabase/.temp/
+supabase/.branches/

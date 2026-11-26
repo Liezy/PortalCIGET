@@ -1,23 +1,25 @@
-﻿.about-opening { background: #eaf2ef; padding-block: 1.35rem clamp(3rem, 6vw, 5.5rem); }
+.about-opening { background: var(--surface-leaf); border-bottom: 1px solid var(--color-base-300); padding-block: 1.35rem clamp(3rem, 6vw, 5.5rem); }
 .about-intro, .about-purpose { display: grid; gap: clamp(1.75rem, 5vw, 4rem); }
 .about-intro { margin-top: clamp(2.5rem, 6vw, 5rem); align-items: center; }
-.about-intro h1 { margin-top: .7rem; font-size: clamp(2.8rem, 6.4vw, 5.5rem); text-wrap: wrap; }
-.about-intro .home-kicker { color: #08665b; }
-.about-intro .home-lead { color: #102841; font-weight: 650; }
-.about-intro p:last-child { margin-top: .9rem; max-width: 52ch; color: #42596a; }
-.about-intro img { width: 100%; aspect-ratio: 1.55; object-fit: cover; }
-.about-intro figcaption { margin-top: .5rem; font-size: .875rem; color: #42596a; }
+.about-intro h1 { margin-top: .7rem; font: 730 clamp(2.8rem, 6.4vw, 5.5rem)/.99 var(--font-display); letter-spacing: -.065em; text-wrap: balance; }
+.about-intro .eyebrow { color: var(--color-primary); }
+.about-intro .section-lead { color: var(--color-base-content); font-weight: 650; }
+.about-intro p:last-child { margin-top: .9rem; max-width: 52ch; color: var(--text-muted); }
+.about-intro img { width: 100%; aspect-ratio: 1.55; object-fit: cover; border-radius: var(--radius-panel); }
+.about-intro figcaption { margin-top: .5rem; font-size: .875rem; color: var(--text-muted); }
+.about { background: var(--color-base-100); }
 .about-list { display: grid; align-content: start; gap: 0; }
-.about-list li { border-top: 1px solid #c6d6d3; padding-block: .9rem; line-height: 1.6; }
-.about-principles { background: #f0f5f6; }
+.about-list li { border-top: 1px solid var(--color-base-300); padding-block: .9rem; line-height: 1.6; }
+.about-principles { background: var(--color-base-200); }
 .about-definition { display: grid; gap: 1.15rem 2rem; margin-top: 1.5rem; }
-.about-definition div { border-top: 1px solid #c6d6d3; padding-top: .9rem; }
+.about-definition div { border: 1px solid var(--color-base-300); border-radius: var(--radius-panel); padding: 1rem 1.2rem; background: var(--color-base-100); }
 .about-definition dt { font-size: 1.15rem; font-weight: 700; }
-.about-definition dd { margin-top: .35rem; max-width: 48ch; color: #42596a; line-height: 1.6; }
+.about-definition dd { margin-top: .35rem; max-width: 48ch; color: var(--text-muted); line-height: 1.6; }
 .about-areas { margin-top: 0; }
 @media (min-width: 42rem) {
   .about-definition { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 55rem) {
   .about-intro, .about-purpose { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-intro-text { grid-template-columns: minmax(0, 1fr); }
 }

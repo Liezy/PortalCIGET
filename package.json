@@ -18,6 +18,8 @@
     "vite": "^7.0.0"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "gsap": "^3.15.1",
     "lucide": "npm:lucide-static@^0.468.0"
   }
 }
