@@ -7,3 +7,4 @@ dist/
 !.env.example
 supabase/.temp/
 supabase/.branches/
+public/panoramas/DJI_*.JPG

@@ -11,7 +11,7 @@
 .atlas-home h2 { font: 700 clamp(2.6rem, 6.4vw, 6.75rem)/.96 var(--font-display); letter-spacing: -.07em; text-wrap: balance; }
 .atlas-home h3 { font: 680 clamp(1.45rem, 3vw, 3.3rem)/1.04 var(--font-display); letter-spacing: -.05em; }
 .atlas-home a, .atlas-home button, .atlas-home summary { -webkit-tap-highlight-color: transparent; }
-.atlas-index, .atlas-hero small, .atlas-home figcaption, .course-entry small {
+.atlas-index, .atlas-home figcaption, .course-entry small {
   font-family: ui-monospace, "Cascadia Mono", monospace;
   font-size: .75rem;
   line-height: 1.45;
@@ -21,49 +21,7 @@
 .atlas-arrow { display: inline-grid; flex: none; place-items: center; }
 .atlas-arrow svg, .atlas-action svg { width: 1.15rem; height: 1.15rem; }
 
-.atlas-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  align-items: end;
-  min-height: min(49rem, 78svh);
-  background: var(--atlas-dark);
-  color: white;
-}
-.hero-photo, .atlas-hero::after { position: absolute; inset: 0; }
-.hero-photo { z-index: -3; overflow: hidden; }
-.hero-photo img { width: 100%; height: 112%; margin-top: -3%; object-fit: cover; object-position: 52% 51%; filter: saturate(.8); }
-.atlas-hero::after {
-  z-index: -2; content: '';
-  background: linear-gradient(90deg, #101c17ed 0%, #101c1785 53%, #101c1720 100%), linear-gradient(0deg, #101c17f2 0%, transparent 49%);
-}
-.hero-terrain {
-  position: absolute; z-index: -1; pointer-events: none;
-  right: -8%; top: -13%; width: min(67vw, 65rem);
-  color: var(--atlas-lime); opacity: .58;
-}
 .terrain-contours { display: block; width: 100%; stroke: currentColor; stroke-width: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-terrain .terrain-contours { animation: terrain-arrival 900ms ease-out both; }
-}
-@keyframes terrain-arrival {
-  from { opacity: .38; transform: translate3d(1.4rem, -.6rem, 0) scale(1.025); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-.atlas-hero-content { padding-block: clamp(3.8rem, 12vh, 7rem) 2.2rem; }
-.atlas-hero .atlas-index { max-width: 48ch; color: var(--atlas-lime); }
-.atlas-hero h1 {
-  margin-block: 1rem 1.7rem;
-  font: 750 clamp(3.25rem, 12vw, 12.5rem)/.79 var(--font-display);
-  letter-spacing: -.09em;
-}
-.atlas-hero h1 > span { display: block; overflow: hidden; padding: .1em .08em .16em 0; margin-bottom: -.11em; }
-.atlas-hero h1 b { display: block; font-weight: inherit; }
-.atlas-dot { color: var(--atlas-lime); }
-.atlas-hero-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 2rem; padding-top: 1.35rem; border-top: 1px solid #ffffff62; }
-.atlas-hero-foot p { max-width: 34ch; font-size: clamp(1rem, 1.7vw, 1.24rem); }
-.atlas-hero-foot small { margin-left: auto; color: #edf4e6; }
 .atlas-action {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 3rem; padding: .7rem 1rem;
@@ -72,7 +30,7 @@
   transition: background var(--motion), color var(--motion);
 }
 .atlas-action:hover { background: white; }
-.atlas-hero :focus-visible, .atlas-story :focus-visible, .atlas-close :focus-visible { outline-color: var(--atlas-lime); }
+.atlas-story :focus-visible, .atlas-close :focus-visible { outline-color: var(--atlas-lime); }
 
 .atlas-editorial {
   position: relative; isolation: isolate;
@@ -164,12 +122,6 @@
   .course-layout { grid-template-columns: .9fr 1.1fr; gap: 3rem; }
 }
 @media (max-width: 40rem) {
-  .atlas-hero { min-height: min(43rem, 74svh); }
-  .atlas-hero::after { background: linear-gradient(0deg, #101c17fb 0%, #101c17a8 53%, #101c1736 100%); }
-  .hero-photo img { position: relative; left: 50%; translate: -50% 0; min-width: 84svh; object-position: 50% 28%; }
-  .hero-terrain { top: 2%; right: -19%; width: 119%; }
-  .atlas-hero-content { padding-block: 6rem 1.4rem; }
-  .atlas-hero-foot small { width: 100%; margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-spread article a:hover img { transform: none; }

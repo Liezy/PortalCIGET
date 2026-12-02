@@ -1,9 +1,9 @@
 import arrow from 'lucide/icons/arrow-up-right.svg?raw';
-import down from 'lucide/icons/arrow-down.svg?raw';
 import { site } from '../config/site';
 import { pagePath, type PageRepository } from '../data/page-repository';
 import { escapeHtml as html } from '../utils/html';
 import { imageCredit } from '../components/image-credit';
+import { bindHomePanorama, panoramaSection } from '../components/home-panorama';
 import { territoryImages } from '../data/home';
 import '../styles/home.css';
 
@@ -42,19 +42,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
   document.title = site.name;
   main.innerHTML = `
     <div class="atlas-home">
-      <section class="atlas-hero" aria-labelledby="atlas-title">
-        <div class="hero-photo"><img src="${territoryImages.palmas.src}" alt="" fetchpriority="high"></div>
-        <div class="hero-terrain">${terrainGraphic}</div>
-        <div class="shell atlas-hero-content">
-          <p class="atlas-index">${site.fullName}</p>
-          <h1 id="atlas-title"><span><b>Inteligência</b></span><span><b>territorial<span class="atlas-dot">.</span></b></span></h1>
-          <div class="atlas-hero-foot">
-            <p>Um portal da UFT para consultar informações, conhecer iniciativas e acessar recursos de análise territorial.</p>
-            <button type="button" class="atlas-action" data-explore>Conheça o portal <span aria-hidden="true">${down}</span></button>
-            <small>${territoryImages.palmas.place}<br>${imageCredit({ ...territoryImages.palmas, caption: territoryImages.palmas.credit })}</small>
-          </div>
-        </div>
-      </section>
+      ${panoramaSection(site.fullName)}
 
       <section class="shell atlas-editorial" aria-labelledby="atlas-editorial-title">
         <div class="editorial-copy">
@@ -138,6 +126,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
     </div>`;
 
   const home = main.firstElementChild as HTMLElement;
+  const cleanupPanorama = bindHomePanorama(home.querySelector<HTMLElement>('.atlas-panorama')!);
   home.querySelector('[data-explore]')!.addEventListener('click', () => {
     const heading = home.querySelector<HTMLElement>('#atlas-editorial-title')!;
     heading.focus({ preventScroll: true });
@@ -159,6 +148,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
     }).catch((error: unknown) => console.error('Falha ao carregar a animação do atlas.', error));
   }
   return () => {
+    cleanupPanorama();
     if (idle !== undefined) window.cancelIdleCallback(idle);
     cleanup?.();
   };

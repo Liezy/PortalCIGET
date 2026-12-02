@@ -20,6 +20,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
     "gsap": "^3.15.1",
-    "lucide": "npm:lucide-static@^0.468.0"
+    "lucide": "npm:lucide-static@^0.468.0",
+    "pannellum": "^2.5.7"
   }
 }

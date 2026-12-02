@@ -7,13 +7,39 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
   const media = gsap.matchMedia(home);
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    const hero = home.querySelector<HTMLElement>('.atlas-hero')!;
-    const terrain = hero.querySelector('.hero-terrain')!;
+    const sections = [
+      ['.atlas-editorial', '.editorial-copy > *'],
+      ['.atlas-story', 'h2'],
+      ['.atlas-projects', '.atlas-section-heading > *, .project-spread article'],
+      ['.atlas-courses', '.course-layout > div:first-child, .course-entry'],
+      ['.atlas-close', 'h2, .atlas-close-actions'],
+    ] as const;
 
-    gsap.to('.hero-photo img', {
-      yPercent: 12, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    });
+    for (const [selector, elements] of sections) {
+      const section = home.querySelector<HTMLElement>(selector);
+      if (!section) continue;
+      const targets = section.querySelectorAll<HTMLElement>(elements);
+      if (!targets.length) continue;
+      gsap.from(targets, {
+        y: 18,
+        duration: .55,
+        stagger: { amount: .27 },
+        ease: 'power2.out',
+        immediateRender: false,
+        clearProps: 'transform',
+        scrollTrigger: { trigger: section, start: 'top 88%', once: true },
+      });
+    }
+
+    const closingContours = home.querySelector('.atlas-close > .terrain-contours');
+    if (closingContours) {
+      gsap.from(closingContours, {
+        scale: .85,
+        rotation: -10,
+        ease: 'none',
+        scrollTrigger: { trigger: closingContours.parentElement, start: 'top bottom', end: 'center center', scrub: true },
+      });
+    }
 
     gsap.fromTo('.editorial-image > div', { clipPath: 'inset(8% 0 14% 0)' }, {
       clipPath: 'inset(0% 0 0% 0)', ease: 'none',
@@ -24,25 +50,6 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       yPercent: -8, ease: 'none',
       scrollTrigger: { trigger: '.atlas-editorial', start: 'top bottom', end: 'bottom top', scrub: true },
     });
-
-    let removePointer = () => {};
-    if (matchMedia('(pointer: fine)').matches) {
-      const moveX = gsap.quickTo(terrain, 'x', { duration: .65, ease: 'power3' });
-      const moveY = gsap.quickTo(terrain, 'y', { duration: .65, ease: 'power3' });
-      const move = (event: PointerEvent) => {
-        const bounds = hero.getBoundingClientRect();
-        moveX(((event.clientX - bounds.left) / bounds.width - .5) * 33);
-        moveY(((event.clientY - bounds.top) / bounds.height - .5) * 24);
-      };
-      const reset = () => { moveX(0); moveY(0); };
-      hero.addEventListener('pointermove', move);
-      hero.addEventListener('pointerleave', reset);
-      removePointer = () => {
-        hero.removeEventListener('pointermove', move);
-        hero.removeEventListener('pointerleave', reset);
-      };
-    }
-    return removePointer;
   });
 
   media.add('(min-width: 52rem) and (prefers-reduced-motion: no-preference)', () => {

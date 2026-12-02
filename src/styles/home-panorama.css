@@ -1,0 +1,127 @@
+﻿.atlas-panorama {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(36rem, calc(100svh - 4.75rem));
+  background: var(--atlas-dark);
+  color: white;
+}
+.panorama-stage, .panorama-preview, .panorama-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panorama-stage { overflow: hidden; }
+.panorama-preview { object-fit: cover; object-position: 50% 40%; }
+.atlas-panorama::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #101d16dd, #101d1645 60%, transparent 78%),
+    linear-gradient(0deg, #101d16eb, transparent 38%, transparent 87%, #101d1666);
+}
+.atlas-panorama.is-exploring::after { background: linear-gradient(0deg, #101d16c9, transparent 27%, transparent 86%, #101d1666); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-exploring :is(.panorama-tag, .panorama-tools, .panorama-tray) { animation: panorama-controls-in .32s ease-out both; }
+  @keyframes panorama-controls-in {
+    from { opacity: 0; transform: translateY(.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+.panorama-stage[aria-busy=true] .panorama-viewer { opacity: 0; pointer-events: none; }
+.atlas-panorama [hidden] { display: none; }
+.panorama-layout {
+  display: grid;
+  position: relative;
+  z-index: 2;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(1.1rem, 4svh, 2.75rem);
+  pointer-events: none;
+}
+.panorama-layout :is(button, a) { pointer-events: auto; }
+.panorama-top, .panorama-console { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.panorama-tag, .panorama-tools button, .panorama-scroll, .panorama-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  color: white;
+}
+.panorama-tag, .panorama-tools button {
+  border: 1px solid #ffffff65;
+  background: #102015d9;
+}
+.panorama-tag { padding: .45rem .8rem; font: .74rem/1.15 ui-monospace, monospace; text-transform: uppercase; }
+.panorama-tag svg, .panorama-tools svg, .panorama-scroll svg { width: 1rem; height: 1rem; flex: none; }
+.panorama-tools { display: flex; gap: .35rem; }
+.panorama-tools button { justify-content: center; min-width: 2.75rem; cursor: pointer; }
+.panorama-intro { padding-block: .6rem; }
+.panorama-intro .atlas-index { color: var(--atlas-lime); max-width: 43ch; }
+.panorama-intro h1 {
+  max-width: 13ch;
+  margin-block: .55rem .9rem;
+  font: 750 clamp(3.3rem, 8.8vw, 9rem)/.87 var(--font-display);
+  letter-spacing: -.08em;
+}
+.panorama-intro h1 span { color: var(--atlas-lime); }
+.panorama-intro > p:not(.atlas-index) { max-width: 35ch; line-height: 1.5; font-size: clamp(1rem, 1.5vw, 1.22rem); }
+.panorama-intro .atlas-action { margin-top: clamp(.85rem, 3vh, 1.65rem); }
+.panorama-intro.is-condensed { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-exploring .panorama-console { grid-row: 3; }
+.panorama-console { align-items: end; }
+.panorama-tray { display: grid; min-width: 0; }
+.panorama-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.panorama-controls button, .panorama-scroll {
+  padding: .35rem .72rem;
+  border: 1px solid #ffffff63;
+  background: #102015e8;
+  cursor: pointer;
+  font-size: .85rem;
+}
+.panorama-controls button span {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid #d6ed8899;
+  border-radius: 50%;
+  color: var(--atlas-lime);
+  font: 700 .68rem ui-monospace, monospace;
+}
+.panorama-layout button:is(:hover, [aria-pressed=true]):not(.atlas-action) { border-color: var(--atlas-lime); color: var(--atlas-lime); }
+.panorama-tray p { width: fit-content; padding: .35rem .6rem; margin-top: .3rem; background: #102015ed; font-size: .84rem; }
+.panorama-tray [role=status] { color: var(--atlas-lime); }
+.panorama-tray [role=status]:empty { padding: 0; margin: 0; }
+.atlas-panorama :focus-visible { outline: 2px solid var(--atlas-lime); outline-offset: 2px; }
+.panorama-viewer:focus-visible { outline-offset: -4px; }
+.panorama-viewer .panorama-marker {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--atlas-lime);
+  color: var(--atlas-dark);
+  font: 750 .82rem ui-monospace, monospace;
+  box-shadow: 0 1px 10px #101d16aa;
+  cursor: pointer;
+}
+.atlas-panorama:not(.is-exploring) .panorama-viewer .panorama-marker { visibility: hidden !important; }
+.panorama-expanded { overflow: hidden; }
+.atlas-panorama.is-expanded { position: fixed; inset: 0; z-index: 100; min-height: 0; }
+@media (max-width: 40rem) {
+  .atlas-panorama { min-height: max(35rem, calc(100svh - 4.25rem)); }
+  .atlas-panorama::after { background: linear-gradient(0deg, #101d16f5, #101d169c 53%, #101d161a 84%, #101d1655); }
+  .atlas-panorama.is-exploring::after { background: linear-gradient(0deg, #101d16dc, transparent 35%, transparent 83%, #101d164f); }
+  .panorama-layout { gap: .65rem; }
+  .panorama-intro { align-self: end; }
+  .panorama-intro h1 { font-size: clamp(2.7rem, 11vw, 4.5rem); }
+  .panorama-console { flex-direction: column; align-items: start; gap: .55rem; }
+  .panorama-tools { gap: .2rem; }
+  .panorama-tag { gap: .32rem; padding-inline: .45rem; font-size: .65rem; }
+  .panorama-controls button, .panorama-scroll { padding-inline: .48rem; gap: .35rem; font-size: .8rem; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .atlas-panorama.is-expanded .panorama-layout { padding-block: .6rem; }
+}
