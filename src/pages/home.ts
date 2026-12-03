@@ -46,10 +46,10 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
 
       <section class="shell atlas-editorial" aria-labelledby="atlas-editorial-title">
         <div class="editorial-copy">
-          <p class="atlas-index">O Portal CIGET</p>
+          <p class="atlas-index">O Portal CITI</p>
           <h2 id="atlas-editorial-title" tabindex="-1">Informação em<br>um só lugar</h2>
-          <p>O Portal CIGET é um ambiente digital da ${site.university.name} (UFT). Organiza materiais de estudo, dados, iniciativas e ferramentas por tema. Reúne conteúdo próprio e referências a recursos de outras plataformas.</p>
-          ${about ? `<a class="atlas-text-link" href="${pagePath(about)}">Sobre o CIGET ${externalArrow}</a>` : ''}
+          <p>O Portal CITI é um ambiente digital da ${site.university.name} (UFT). Organiza materiais de estudo, dados, iniciativas e ferramentas por tema. Reúne conteúdo próprio e referências a recursos de outras plataformas.</p>
+          ${about ? `<a class="atlas-text-link" href="${pagePath(about)}">Sobre o CITI ${externalArrow}</a>` : ''}
         </div>
         <figure class="editorial-image">
           <div><img src="${territoryImages.jalapao.src}" alt="${territoryImages.jalapao.alt}" loading="lazy"></div>

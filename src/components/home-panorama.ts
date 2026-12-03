@@ -9,9 +9,9 @@ import '../styles/home-panorama.css';
 
 const imageDirectory = `${import.meta.env.BASE_URL}panoramas/`;
 const points = [
-  { label: 'Caminho', pitch: -8, yaw: -22, description: 'O traçado claro entre a vegetação ajuda a identificar um caminho na paisagem.' },
-  { label: 'Vegetação', pitch: -16, yaw: 29, description: 'Observe como a densidade da vegetação varia entre os trechos mais abertos e as áreas mais verdes.' },
-  { label: 'Horizonte', pitch: 0, yaw: 9, description: 'Olhe para a distância para perceber o relevo e a extensão das áreas abertas.' },
+  { label: 'Cerrado', pitch: -6, yaw: -27, description: 'O Cerrado reúne campos, savanas e florestas. Essa diversidade de ambientes abriga espécies adaptadas a diferentes condições de solo e umidade.' },
+  { label: 'Rios e nascentes', pitch: 8, yaw: 88, description: 'A vegetação nas margens dos rios ajuda a proteger o solo da erosão e oferece abrigo à fauna. Preservar essas faixas também contribui para a qualidade da água.' },
+  { label: 'Uso da terra', pitch: -12, yaw: -153, description: 'Comparar imagens de satélite de épocas diferentes ajuda a acompanhar mudanças nas áreas de vegetação, lavoura e pastagem.' },
 ] as const;
 
 export const panoramaSection = (fullName: string) => `<section class="atlas-hero atlas-panorama" aria-labelledby="panorama-title">
@@ -36,10 +36,10 @@ export const panoramaSection = (fullName: string) => `<section class="atlas-hero
     </div>
     <div class="panorama-console">
       <div class="panorama-tray">
-        <div class="panorama-controls" role="group" aria-label="Pontos de observação" hidden>
+        <div class="panorama-controls" role="group" aria-label="Temas ambientais" hidden>
           ${points.map(({ label }, index) => `<button type="button" data-panorama-point="${index}" aria-pressed="false"><span aria-hidden="true">${index + 1}</span>${label}</button>`).join('')}
         </div>
-        <p id="panorama-instructions" hidden>Arraste a cena ou use as setas do teclado.</p>
+        <p id="panorama-instructions" hidden>Gire a cena para descobrir os temas ou selecione um dos botões.</p>
         <p data-panorama-status role="status"></p>
       </div>
       <button class="panorama-scroll" type="button" data-explore>Conheça o portal ${down}</button>

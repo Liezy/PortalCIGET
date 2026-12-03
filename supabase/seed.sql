@@ -1,10 +1,10 @@
--- Initial Portal CIGET content. Running again preserves rows already present by ID.
+-- Initial Portal CITI content. Running again preserves rows already present by ID.
 begin;
 
 insert into public.pages (id, slug, title, description, layout, status, show_in_navbar, display_order, navigation_label, eyebrow, lead, image) values
   ('courses', 'capacitacoes', 'Capacitações', 'Consulte formações em geotecnologias e análise de dados. Os detalhes de cada item indicam as opções de acesso.', 'catalog', 'published', true, 10, null, null, null, null),
   ('projects', 'projetos-e-solucoes', 'Projetos e soluções', 'Consulte painéis, mapas e ferramentas para analisar informações geográficas e econômicas. Quando disponível, o link leva à plataforma de origem.', 'catalog', 'published', true, 20, 'Projetos e Soluções', null, null, null),
-  ('about', 'sobre', 'Sobre o Portal CIGET', 'O Portal CIGET é um ambiente digital da Universidade Federal do Tocantins (UFT). Seu objetivo é organizar informações, materiais de estudo, iniciativas e recursos tecnológicos em um ponto de consulta.', 'editorial', 'published', true, 30, 'Sobre', 'Universidade Federal do Tocantins', 'Centro de Inteligência Geográfica, Econômica e Territorial', '{"src":"asset:jalapao","place":"Veredas do Jalapão, TO","alt":"Fotografia de veredas entre trechos de cerrado no Jalapão, Tocantins","credit":"Marcelo85photo","caption":"Veredas do Jalapão, TO · Marcelo85photo","creditUrl":"https://commons.wikimedia.org/wiki/File:Jalap%C3%A3o_-_Tocantins_-_Brasil.jpg","license":{"label":"CC BY-SA 3.0","url":"https://creativecommons.org/licenses/by-sa/3.0/"}}'::jsonb)
+  ('about', 'sobre', 'Sobre o Portal CITI', 'O Portal CITI é um ambiente digital da Universidade Federal do Tocantins (UFT). Seu objetivo é organizar informações, materiais de estudo, iniciativas e recursos tecnológicos em um ponto de consulta.', 'editorial', 'published', true, 30, 'Sobre', 'Universidade Federal do Tocantins', 'Centro de Inteligência Territorial e Inovação', '{"src":"asset:jalapao","place":"Veredas do Jalapão, TO","alt":"Fotografia de veredas entre trechos de cerrado no Jalapão, Tocantins","credit":"Marcelo85photo","caption":"Veredas do Jalapão, TO · Marcelo85photo","creditUrl":"https://commons.wikimedia.org/wiki/File:Jalap%C3%A3o_-_Tocantins_-_Brasil.jpg","license":{"label":"CC BY-SA 3.0","url":"https://creativecommons.org/licenses/by-sa/3.0/"}}'::jsonb)
 on conflict (id) do nothing;
 
 insert into public.page_blocks (id, page_id, kind, title, description, payload, display_order, status) values

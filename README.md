@@ -1,6 +1,6 @@
-# Portal CIGET
+# Portal CITI
 
-Fundação da versão demonstrativa do Centro de Inteligência Geográfica, Econômica e Territorial.
+Fundação da versão demonstrativa do Centro de Inteligência Territorial e Inovação.
 
 A variante `src/assets/marca-terra.png` usa um recorte de uma [imagem da Terra de 6 de julho de 2015](https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706181138.jpg), registrada pela câmera EPIC da NASA a bordo do satélite DSCOVR da NOAA.
 

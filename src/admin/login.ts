@@ -1,9 +1,9 @@
-﻿import sign from 'lucide/icons/log-in.svg?raw';
+import sign from 'lucide/icons/log-in.svg?raw';
 import arrowLeft from 'lucide/icons/arrow-left.svg?raw';
 import mark from '../assets/logo-ciget.png';
 import { escapeHtml as html } from '../utils/html';
 
-export const adminBrand = `<span class="admin-brand"><img src="${mark}" alt="" width="34" height="34"><strong>Portal CIGET</strong></span>`;
+export const adminBrand = `<span class="admin-brand"><img src="${mark}" alt="" width="34" height="34"><strong>Portal CITI</strong></span>`;
 export const icon = (svg: string) => `<span class="admin-icon" aria-hidden="true">${svg}</span>`;
 
 export function renderLogin(main: HTMLElement, message = '', error = false): HTMLFormElement {
@@ -19,7 +19,7 @@ export function renderLogin(main: HTMLElement, message = '', error = false): HTM
     <section class="admin-login-content" aria-labelledby="login-title">
       <form class="admin-login-form" method="post">
         <h1 id="login-title">Acesso administrativo</h1>
-        <p>Entre com sua conta autorizada do Portal CIGET.</p>
+        <p>Entre com sua conta autorizada do Portal CITI.</p>
         <label for="admin-email">E-mail</label>
         <input class="input" type="email" name="email" id="admin-email" autocomplete="username" required>
         <label for="admin-password">Senha</label>
