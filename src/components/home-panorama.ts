@@ -10,7 +10,7 @@ import '../styles/home-panorama.css';
 const imageDirectory = `${import.meta.env.BASE_URL}panoramas/`;
 const points = [
   { label: 'Cerrado', pitch: -6, yaw: -27, description: 'O Cerrado reúne campos, savanas e florestas. Essa diversidade de ambientes abriga espécies adaptadas a diferentes condições de solo e umidade.' },
-  { label: 'Rios e nascentes', pitch: 8, yaw: 88, description: 'A vegetação nas margens dos rios ajuda a proteger o solo da erosão e oferece abrigo à fauna. Preservar essas faixas também contribui para a qualidade da água.' },
+  { label: 'Rios e nascentes', pitch: -9, yaw: -120.4, description: 'A vegetação nas margens de rios e nascentes ajuda a conter a erosão, proteger a qualidade da água e oferecer abrigo à fauna.' },
   { label: 'Uso da terra', pitch: -12, yaw: -153, description: 'Comparar imagens de satélite de épocas diferentes ajuda a acompanhar mudanças nas áreas de vegetação, lavoura e pastagem.' },
 ] as const;
 
@@ -39,7 +39,7 @@ export const panoramaSection = (fullName: string) => `<section class="atlas-hero
         <div class="panorama-controls" role="group" aria-label="Temas ambientais" hidden>
           ${points.map(({ label }, index) => `<button type="button" data-panorama-point="${index}" aria-pressed="false"><span aria-hidden="true">${index + 1}</span>${label}</button>`).join('')}
         </div>
-        <p id="panorama-instructions" hidden>Gire a cena para descobrir os temas ou selecione um dos botões.</p>
+        <p id="panorama-instructions" hidden>Os pontos abrem textos sobre o meio ambiente. Gire a cena ou selecione um tema.</p>
         <p data-panorama-status role="status"></p>
       </div>
       <button class="panorama-scroll" type="button" data-explore>Conheça o portal ${down}</button>
@@ -69,18 +69,76 @@ export function bindHomePanorama(section: HTMLElement): () => void {
   let pendingPoint: number | undefined;
   let moveFocus = false;
   let blocked: HTMLElement[] = [];
+  let cameraFrame = 0;
+  let selectedPoint: number | undefined;
   const initial = { pitch: -9, yaw: 0, hfov: 86 };
 
+  function cancelCameraSequence(): void {
+    if (cameraFrame) {
+      window.cancelAnimationFrame(cameraFrame);
+      cameraFrame = 0;
+      viewer?.stopMovement();
+    }
+  }
+
   function lookAt(index?: number): void {
+    cancelCameraSequence();
+    const previous = selectedPoint;
+    selectedPoint = index;
     const point = index === undefined ? undefined : points[index];
     const view = point ?? initial;
-    viewer?.lookAt(view.pitch, view.yaw, point ? 70 : initial.hfov,
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? false : 550);
+    const camera = viewer;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const closeHfov = 48;
+    if (camera) {
+      camera.stopMovement();
+      const target = { pitch: view.pitch, yaw: view.yaw, hfov: point ? closeHfov : initial.hfov };
+      if (reduced) {
+        camera.lookAt(target.pitch, target.yaw, target.hfov, false);
+      } else {
+        const from = { pitch: camera.getPitch(), yaw: camera.getYaw(), hfov: camera.getHfov() };
+        const wideHfov = Math.max(from.hfov, initial.hfov);
+        const zoomOut = Boolean(point && previous !== undefined && previous !== index);
+        const stages = zoomOut
+          ? [
+              { view: { ...from, hfov: wideHfov }, duration: 260 },
+              { view: { ...target, hfov: wideHfov }, duration: 470 },
+              { view: target, duration: 390 },
+            ]
+          : [{ view: target, duration: 550 }];
+        const interpolate = (a: number, b: number, progress: number) => a + (b - a) * progress;
+        const wrap = (degrees: number) => ((degrees + 180) % 360 + 360) % 360 - 180;
+        const started = performance.now();
+        const frame = (now: number) => {
+          let elapsed = Math.max(0, now - started);
+          let origin = from;
+          for (const stage of stages) {
+            if (elapsed < stage.duration) {
+              const time = elapsed / stage.duration;
+              const progress = time * time * (3 - 2 * time);
+              camera.lookAt(
+                interpolate(origin.pitch, stage.view.pitch, progress),
+                wrap(origin.yaw + wrap(stage.view.yaw - origin.yaw) * progress),
+                interpolate(origin.hfov, stage.view.hfov, progress), false,
+              );
+              cameraFrame = window.requestAnimationFrame(frame);
+              return;
+            }
+            elapsed -= stage.duration;
+            origin = stage.view;
+          }
+          cameraFrame = 0;
+          camera.lookAt(target.pitch, target.yaw, target.hfov, false);
+        };
+        cameraFrame = window.requestAnimationFrame(frame);
+      }
+    }
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
     status.textContent = point?.description ?? '';
   }
 
   function closeViewer(): void {
+    cancelCameraSequence();
     observer?.disconnect();
     viewer?.destroy();
     viewer = undefined;
@@ -170,9 +228,17 @@ export function bindHomePanorama(section: HTMLElement): () => void {
   }
 
   start.addEventListener('click', () => void open(), { signal });
-  container.addEventListener('pointerdown', () => { if (viewer && !loading) activate(); }, { signal });
+  container.addEventListener('pointerdown', () => {
+    if (viewer && !loading) {
+      cancelCameraSequence();
+      activate();
+    }
+  }, { signal });
   container.addEventListener('keydown', (event) => {
-    if (viewer && !loading && event.key.startsWith('Arrow')) activate();
+    if (viewer && !loading && event.key.startsWith('Arrow')) {
+      cancelCameraSequence();
+      activate();
+    }
   }, { signal });
   buttons.forEach((button, index) => button.addEventListener('click', () => void open(index), { signal }));
   resetButton.addEventListener('click', () => lookAt(), { signal });
@@ -219,6 +285,7 @@ export function bindHomePanorama(section: HTMLElement): () => void {
   const preload = window.setTimeout(() => { if (!viewer && !loading) void open(undefined, true); }, 0);
   return () => {
     window.clearTimeout(preload);
+    cancelCameraSequence();
     if (section.classList.contains('is-expanded')) expand(false);
     events.abort();
     observer?.disconnect();

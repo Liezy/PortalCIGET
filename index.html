@@ -6,11 +6,33 @@
     <meta name="description" content="Portal do Centro de Inteligência Territorial e Inovação da Universidade Federal do Tocantins." />
     <link rel="icon" type="image/png" href="/src/assets/logo-ciget.png" />
     <title>Portal CITI</title>
+    <style>
+      .skip-link:not(:focus) { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .portal-first-paint { display: none; }
+      [data-portal-home] .portal-first-paint {
+        display: grid; align-items: end; min-height: max(35rem, calc(100svh - 4.75rem));
+        color: #fff; background: linear-gradient(0deg, #101d16ed, #101d1638 70%),
+          #101d16 url('/panoramas/paisagem-previa.jpg') center 40% / cover;
+      }
+      body:has(.portal-first-paint) { margin: 0; }
+      .portal-first-paint > div { width: min(100% - 2.5rem, 78rem); margin: 0 auto; padding-bottom: clamp(3rem, 14svh, 9rem); }
+      .portal-first-paint p { color: #d6ed88; font: .8rem/1.5 system-ui, sans-serif; }
+      .portal-first-paint h1 { margin: .5rem 0; font: 750 clamp(2.7rem, 8.8vw, 9rem)/.9 system-ui, sans-serif; letter-spacing: -.07em; }
+    </style>
+    <script>
+      if (location.pathname === '/' && !location.hash.startsWith('#/')) {
+        document.documentElement.dataset.portalHome = '';
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header" id="cabecalho"></header>
-    <main id="conteudo" tabindex="-1"></main>
+    <main id="conteudo" tabindex="-1">
+      <div class="portal-first-paint" aria-hidden="true">
+        <div><p>Centro de Inteligência Territorial e Inovação</p><h1>Inteligência<br>territorial.</h1></div>
+      </div>
+    </main>
     <footer class="site-footer" id="rodape"></footer>
     <noscript><p class="shell">Ative o JavaScript para navegar pelo Portal CITI.</p></noscript>
     <script type="module" src="/src/main.ts"></script>

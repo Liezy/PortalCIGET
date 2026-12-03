@@ -17,9 +17,11 @@ document.querySelector('.skip-link')!.addEventListener('click', (event) => {
 });
 
 async function loadPortal(moveFocus = false): Promise<void> {
-  main.innerHTML = `<section class="shell page-intro">
-    <h1>Carregando o portal</h1><p role="status">Buscando as páginas publicadas.</p>
-  </section>`;
+  if (!main.querySelector('.portal-first-paint') || !('portalHome' in document.documentElement.dataset)) {
+    main.innerHTML = `<section class="shell page-intro">
+      <h1>Carregando o portal</h1><p role="status">Buscando as páginas publicadas.</p>
+    </section>`;
+  }
   if (moveFocus) main.focus();
   main.setAttribute('aria-busy', 'true');
 

@@ -16,6 +16,10 @@ interface PanoramaOptions {
 export interface PanoramaViewer {
   on(event: 'load' | 'error', callback: () => void): void;
   lookAt(pitch: number, yaw: number, hfov: number, animated: number | false): void;
+  getPitch(): number;
+  getYaw(): number;
+  getHfov(): number;
+  stopMovement(): void;
   resize(): void;
   destroy(): void;
 }
@@ -33,6 +37,7 @@ export function createPanorama(container: HTMLElement, options: PanoramaOptions)
     autoLoad: true,
     showControls: false,
     mouseZoom: false,
+    minHfov: 42,
     showFullscreenCtrl: false,
     ignoreGPanoXMP: true,
     compass: false,
