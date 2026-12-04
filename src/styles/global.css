@@ -98,7 +98,7 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 }
 .citi-signature-name strong { font-weight: 750; text-wrap: balance; }
 .header-university { display: block; flex: none; padding-inline-start: .75rem; border-inline-start: 1px solid var(--color-base-300); }
-.header-university img { width: 44px; height: 44px; object-fit: contain; }
+.header-university img { width: 64px; height: 44px; object-fit: contain; }
 @media (max-width: 35rem) {
   .header-inner { padding-block: .5rem; }
   .header-brands { gap: .42rem; }
@@ -108,7 +108,7 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
   .citi-signature-name { display: block; border: 0; padding: 0; font-size: .66rem; }
   .citi-signature-name strong { text-wrap: wrap; }
   .header-university { padding-inline-start: .42rem; }
-  .header-university img { width: 32px; height: 32px; }
+  .header-university img { width: 44px; height: 30px; }
   .menu-button { padding-inline: .45rem; }
 }
 .menu-button svg { width: 1.125rem; height: 1.125rem; }
