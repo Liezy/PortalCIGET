@@ -1,14 +1,16 @@
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { animateOpening } from './atlas-opening';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function animateAtlas(home: HTMLElement, scenes: readonly { place: string; credit: string }[]): () => void {
   const media = gsap.matchMedia(home);
 
+  media.add('(min-height: 37.5rem) and (prefers-reduced-motion: no-preference)', () => animateOpening(home));
+
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const sections = [
-      ['.atlas-editorial', '.editorial-copy > *'],
       ['.atlas-story', 'h2'],
       ['.atlas-projects', '.atlas-section-heading > *, .project-spread article'],
       ['.atlas-courses', '.course-layout > div:first-child, .course-entry'],
@@ -55,20 +57,11 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       });
     }
 
-    gsap.fromTo('.editorial-image > div', { clipPath: 'inset(8% 0 14% 0)' }, {
-      clipPath: 'inset(0% 0 0% 0)', ease: 'none',
-      scrollTrigger: { trigger: '.atlas-editorial', start: 'top 92%', end: 'center 50%', scrub: true },
-    });
-
-    gsap.to('.editorial-image img', {
-      yPercent: -8, ease: 'none',
-      scrollTrigger: { trigger: '.atlas-editorial', start: 'top bottom', end: 'bottom top', scrub: true },
-    });
   });
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const events = new AbortController();
-    for (const frame of home.querySelectorAll<HTMLElement>('.project-picture, .editorial-image > div')) {
+    for (const frame of home.querySelectorAll<HTMLElement>('.project-picture')) {
       const rotateX = gsap.quickTo(frame, 'rotationX', { duration: .45, ease: 'power3.out' });
       const rotateY = gsap.quickTo(frame, 'rotationY', { duration: .45, ease: 'power3.out' });
       gsap.set(frame, { transformPerspective: 900 });
@@ -91,7 +84,7 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
     };
   });
 
-  media.add('(min-width: 52rem) and (prefers-reduced-motion: no-preference)', () => {
+  media.add('(min-height: 37.5rem) and (prefers-reduced-motion: no-preference)', () => {
     const story = home.querySelector<HTMLElement>('.atlas-story')!;
     const images = [...story.querySelectorAll<HTMLElement>('.story-image')];
     const chapters = [...story.querySelectorAll<HTMLElement>('.story-chapter')];
@@ -105,10 +98,12 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       defaults: { ease: 'none' },
     });
     images.slice(1).forEach((image, index) => {
-      timeline.fromTo(image, { scale: 1.22 }, { scale: 1, clipPath: 'inset(0% 0 0 0)', duration: .72 }, index + .58);
+      timeline.fromTo(image, { scale: 1.34 }, { scale: 1, clipPath: 'inset(0% 0 0 0)', duration: .72 }, index + .58);
     });
     timeline.to('.story-progress span', { scaleX: 1, duration: 3 }, 0);
     timeline.to('.story-frame .terrain-contours', { rotate: 14, scale: 1.18, duration: 3 }, 0);
+    timeline.to('.story-water-layer', { opacity: .82, duration: .27 }, 1.3);
+    timeline.to('.story-water-layer', { opacity: 0, duration: .26 }, 1.71);
     let current = 0;
     timeline.eventCallback('onUpdate', () => {
       const time = timeline.time();
@@ -116,7 +111,7 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       if (active === current) return;
       current = active;
       label.textContent = scenes[active].place;
-      credit.textContent = scenes[active].credit;
+      credit.innerHTML = scenes[active].credit;
       chapters.forEach((chapter, index) => chapter.classList.toggle('is-current', index === active));
     });
     chapters[0].classList.add('is-current');
@@ -124,17 +119,9 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       story.classList.remove('story-enhanced');
       chapters.forEach((chapter) => chapter.classList.remove('is-current'));
       label.textContent = scenes[0].place;
-      credit.textContent = scenes[0].credit;
+      credit.innerHTML = scenes[0].credit;
     };
   });
 
-  media.add('(max-width: 51.99rem) and (prefers-reduced-motion: no-preference)', () => {
-    for (const image of home.querySelectorAll('.story-fallback img')) {
-      gsap.fromTo(image, { clipPath: 'inset(8% 0 12% 0)' }, {
-        clipPath: 'inset(0% 0 0% 0)', ease: 'none',
-        scrollTrigger: { trigger: image, start: 'top 96%', end: 'center 65%', scrub: true },
-      });
-    }
-  });
   return () => media.revert();
 }

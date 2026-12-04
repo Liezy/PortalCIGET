@@ -4,13 +4,14 @@ import { pagePath, type PageRepository } from '../data/page-repository';
 import { escapeHtml as html } from '../utils/html';
 import { imageCredit } from '../components/image-credit';
 import { bindHomePanorama, panoramaSection } from '../components/home-panorama';
+import { atlasMap, atlasWaterLayer, bindAtlasMap } from '../components/atlas-map';
 import { territoryImages } from '../data/home';
 import '../styles/home.css';
 
 const layers = [
-  { name: 'Território', title: 'Observe o território', copy: 'Imagens de satélite mostram como rios, áreas urbanas e atividades rurais ocupam o espaço. Comparar datas ajuda a identificar mudanças.', image: territoryImages.palmas },
-  { name: 'Dados', title: 'Combine informações', copy: 'Sobrepor mapas de uso da terra e indicadores econômicos ajuda a comparar regiões e investigar relações entre atividade produtiva e mudanças na paisagem.', image: territoryImages.bananal },
-  { name: 'Conhecimento', title: 'Coloque em prática', copy: 'Métodos de análise e visualização ajudam a formular perguntas, testar interpretações e comunicar o que os dados mostram.', image: territoryImages.jalapao },
+  { name: 'Cerrado', title: 'O Cerrado muda de forma.', copy: 'Campos, savanas e matas compõem um mosaico. Nas veredas, a presença de água no solo favorece uma vegetação diferente da que cresce nos terrenos mais secos.', image: territoryImages.jalapao },
+  { name: 'Águas', title: 'A água desenha o território.', copy: 'Vista do espaço, a rede de canais no norte da Ilha do Bananal ajuda a entender como a água atravessa e conecta diferentes partes da paisagem.', image: territoryImages.bananal },
+  { name: 'Uso da terra', title: 'A ocupação deixa marcas.', copy: 'A imagem de Palmas e do Lago do Lajeado permite observar onde a cidade encontra a água e a vegetação. Imagens de outras datas ajudam a acompanhar mudanças nessa ocupação.', image: territoryImages.palmas },
 ];
 
 function contours(): string {
@@ -43,9 +44,9 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
   document.title = site.name;
   main.innerHTML = `
     <div class="atlas-home">
+      <div class="atlas-opening">
+      <div class="atlas-opening-scene">
       ${panoramaSection(site.fullName)}
-      ${contourDivider}
-
       <section class="shell atlas-editorial" aria-labelledby="atlas-editorial-title">
         <div class="editorial-copy">
           <p class="atlas-index">O Portal CITI</p>
@@ -54,23 +55,27 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
           ${about ? `<a class="atlas-text-link" href="${pagePath(about)}">Sobre o CITI ${externalArrow}</a>` : ''}
         </div>
         <figure class="editorial-image">
-          <div><img src="${territoryImages.jalapao.src}" alt="${territoryImages.jalapao.alt}" loading="lazy"></div>
-          <figcaption>${imageCredit(territoryImages.jalapao)}</figcaption>
+          <div><img src="${import.meta.env.BASE_URL}panoramas/paisagem-previa.jpg" alt="Vista aérea com vegetação e áreas abertas" loading="lazy"></div>
+          <figcaption>Vista aérea do panorama de abertura</figcaption>
         </figure>
         <div class="editorial-lines">${terrainGraphic}</div>
       </section>
+      <div class="atlas-opening-sweep" aria-hidden="true">${terrainGraphic}</div>
+      </div>
+      </div>
 
       ${contourDivider}
       <section class="atlas-story" aria-labelledby="atlas-story-title">
         <div class="shell">
           <h2 id="atlas-story-title">Um território, várias camadas.</h2>
           <div class="story-layout">
-            <figure class="story-stage" aria-hidden="true">
+            <figure class="story-stage">
               <div class="story-frame">
                 ${layers.map(({ image }, index) => `<img class="story-image" data-image="${index}" src="${image.src}" alt="" loading="lazy">`).join('')}
+                ${atlasWaterLayer}
                 ${terrainGraphic}
               </div>
-              <figcaption><span data-story-label>${layers[0].image.place}</span><span data-story-credit>${layers[0].image.credit}</span></figcaption>
+              <figcaption><span data-story-label>${layers[0].image.place}</span><span data-story-credit>${imageCredit({ ...layers[0].image, caption: layers[0].image.credit })}</span></figcaption>
               <div class="story-progress"><span></span></div>
             </figure>
             <ol class="story-chapters">
@@ -79,12 +84,14 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
                   <span class="atlas-index">0${index + 1} / ${name}</span>
                   <h3>${html(title)}</h3>
                   <p>${copy}</p>
+                  ${index === 1 ? `<a class="atlas-text-link story-link" href="#atlas-map">Comparar mapa e satélite ${externalArrow}</a>` : ''}
                   <figure class="story-fallback"><img src="${image.src}" alt="${image.alt}" loading="lazy"><figcaption>${imageCredit(image)}</figcaption></figure>
                 </li>`).join('')}
             </ol>
           </div>
         </div>
       </section>
+      ${atlasMap}
 
       ${pageRepository.isEmpty ? '<p class="shell section-space" role="status">Nenhuma página publicada para consulta.</p>' : ''}
 
@@ -130,8 +137,10 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
 
   const home = main.firstElementChild as HTMLElement;
   const cleanupPanorama = bindHomePanorama(home.querySelector<HTMLElement>('.atlas-panorama')!);
+  const cleanupMap = bindAtlasMap(home);
   home.querySelector('[data-explore]')!.addEventListener('click', () => {
     const heading = home.querySelector<HTMLElement>('#atlas-editorial-title')!;
+    if (!home.dispatchEvent(new Event('atlas-explore', { cancelable: true }))) return;
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
@@ -141,7 +150,9 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
     void import('../utils/atlas-motion').then(({ animateAtlas }) => {
       if (!home.isConnected) return;
       const start = () => {
-        if (home.isConnected) cleanup = animateAtlas(home, layers.map(({ image }) => image));
+        if (home.isConnected) cleanup = animateAtlas(home, layers.map(({ image }) => ({
+          place: image.place, credit: imageCredit({ ...image, caption: image.credit }),
+        })));
       };
       if ('requestIdleCallback' in window) {
         idle = window.requestIdleCallback(start, { timeout: 700 });
@@ -152,6 +163,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
   }
   return () => {
     cleanupPanorama();
+    cleanupMap();
     if (idle !== undefined) window.cancelIdleCallback(idle);
     cleanup?.();
   };
