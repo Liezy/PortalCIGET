@@ -140,21 +140,10 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 }
 .page-intro p { margin-top: 1.4rem; max-width: 58ch; color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.25rem); }
 
-.site-footer { background: var(--forest-deep); color: var(--color-primary-content); }
-.footer-inner { display: grid; gap: 1.5rem; padding-block: 2.6rem 1.5rem; }
-.footer-brand { display: inline-flex; gap: .7rem; align-items: center; }
-.footer-brand img { padding: .2rem; border-radius: .35rem; background: var(--color-base-100); }
-.footer-inner strong { font-size: 1.15rem; }
-.footer-inner p { margin-top: .35rem; color: var(--text-on-forest); font-size: .9rem; }
-.footer-inner nav { display: flex; flex-wrap: wrap; align-content: start; gap: .8rem 1.25rem; padding-top: .6rem; font-size: .9rem; }
-.footer-inner nav a:hover { text-decoration: underline; }
 
 @media (min-width: 58rem) {
   .menu-button { display: none; }
   .site-nav, .site-nav.is-open { display: flex; width: auto; gap: .2rem; }
-}
-@media (min-width: 48rem) {
-  .footer-inner { grid-template-columns: 1fr auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

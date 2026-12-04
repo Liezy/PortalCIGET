@@ -2,20 +2,30 @@ import { site } from '../config/site';
 import { homeLink } from '../data/page-repository';
 import { navigationLinks } from './navigation';
 import mark from '../assets/logo-ciget.png';
+import up from 'lucide/icons/arrow-up.svg?raw';
+import '../styles/footer.css';
 
 export function renderFooter(footer: HTMLElement): void {
   footer.innerHTML = `
     <div class="shell footer-inner">
-      <div>
-        <a class="footer-brand" href="/">
-          <img src="${mark}" alt="" width="36" height="36">
-          <strong>${site.name}</strong>
-        </a>
-        <p>${site.fullName}</p>
+      <div class="footer-overview">
+        <div class="footer-identity">
+          <a class="footer-brand" href="/" aria-label="${site.name} — Início">
+            <img src="${mark}" alt="" width="44" height="44" loading="lazy">
+            <span><strong>CiTi</strong><span class="footer-name">${site.fullName}</span></span>
+          </a>
+        </div>
+        <div class="footer-navigation">
+          <h2 id="footer-navigation-title">Navegação</h2>
+          <nav aria-labelledby="footer-navigation-title">
+            ${navigationLinks([homeLink])}
+          </nav>
+        </div>
       </div>
-      <nav aria-label="Navegação no rodapé">
-        ${navigationLinks([homeLink])}
-      </nav>
+      <div class="footer-end">
+        <small>© ${new Date().getFullYear()} ${site.name}</small>
+        <a class="footer-top" href="#cabecalho">Voltar ao topo <span aria-hidden="true">${up}</span></a>
+      </div>
     </div>
   `;
 }
