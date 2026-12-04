@@ -9,9 +9,10 @@ export function renderHeader(header: HTMLElement): void {
   header.innerHTML = `
     <div class="shell header-inner">
       <div class="header-brands">
-        <a class="brand" href="/" aria-label="${site.name} — Início">
+        <a class="brand citi-signature" href="/" aria-label="CiTi — ${site.fullName} — Início">
           <img src="${mark}" alt="" width="44" height="44">
-          <span>${site.name}</span>
+          <span class="citi-signature-wordmark">CiTi</span>
+          <span class="citi-signature-name"><span>Centro de</span><strong>Inteligência Territorial e Inovação</strong></span>
         </a>
         <a class="header-university" href="${site.university.url}" aria-label="${site.university.name}" title="${site.university.name}">
           <img src="${universityCrest}" alt="" width="44" height="44">
@@ -47,5 +48,5 @@ export function renderHeader(header: HTMLElement): void {
       button.focus();
     }
   });
-  window.matchMedia('(min-width: 48rem)').addEventListener('change', () => setExpanded(false));
+  window.matchMedia('(min-width: 58rem)').addEventListener('change', () => setExpanded(false));
 }

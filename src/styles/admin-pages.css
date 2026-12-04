@@ -90,6 +90,23 @@
 .page-editorial summary { cursor: pointer; font-weight: 650; }
 .page-editorial .page-form-grid { margin-top: .75rem; }
 .page-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; margin-top: 1rem; }
+.content-dialog-head, .content-list-top, .content-list > li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+}
+.content-dialog-head { border-bottom: 1px solid var(--admin-line); padding-bottom: .75rem; margin-bottom: .75rem; }
+.content-dialog-head p, .content-list-top p, .content-list small, .content-empty { color: var(--admin-muted); font-size: .875rem; }
+.content-dialog-head h2 { margin: .2rem 0 0; }
+[data-content-body] h3 { margin-block: .9rem .65rem; font-size: 1.05rem; font-weight: 700; }
+[data-content-success]:not(:empty), [data-content-error]:not([hidden]) { margin-bottom: .7rem; }
+.content-list { list-style: none; padding: 0; margin-top: .7rem; }
+.content-list > li { border-top: 1px solid var(--admin-line); padding-block: .7rem; }
+.content-list > li > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.content-list small { display: block; margin-block: .15rem; }
+.content-row-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
+.content-empty { padding-block: 1rem; }
+.content-payload { border: 1px solid var(--admin-line); padding: .75rem; }
+.content-payload-row { padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid var(--admin-line); }
+.content-payload-row button { justify-self: start; }
 @media (min-width: 42rem) {
   .page-tools { grid-template-columns: minmax(9rem, 1fr) repeat(2, minmax(8rem, .55fr)) auto; }
   .page-tools label:first-child, .page-tools > button { grid-column: auto; }
@@ -98,7 +115,7 @@
   .page-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 70rem) {
-  .page-row { grid-template-columns: 2.6rem minmax(7rem, 1fr) minmax(9rem, .85fr) 21.5rem; }
+  .page-row { grid-template-columns: 2.6rem minmax(7rem, 1fr) minmax(9rem, .85fr) 26.5rem; }
   .page-row-meta, .page-row-actions { grid-column: auto; }
   .page-row-actions { justify-content: flex-end; }
 }

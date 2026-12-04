@@ -5,6 +5,7 @@ import { resolveImageSource, safeHttpUrl } from '../services/page-service';
 import { escapeHtml as html } from '../utils/html';
 import { isReservedPageSlug, slugFromTitle, slugPattern } from '../utils/page-slug';
 import { layouts, statuses } from './page-labels';
+import { bindMediaPicker } from './media-picker';
 
 export function statusOptions(selected?: PageSettings['status']): string {
   return Object.entries(statuses).map(([value, label]) =>
@@ -34,7 +35,7 @@ export function pageForm(client: SupabaseClient, page: AdminPage | undefined, ne
         <input class="input" name="navigation_label" value="${html(page?.navigation_label ?? '')}"></label>
     </div>
     <details class="page-editorial">
-      <summary>Campos do layout editorial</summary>
+      <summary>Texto e imagem do layout editorial</summary>
       <div class="page-form-grid">
         <label>Antetítulo<input class="input" name="eyebrow" value="${html(page?.eyebrow ?? '')}"></label>
         <label>Texto de abertura<input class="input" name="lead" value="${html(page?.lead ?? '')}"></label>
@@ -51,6 +52,7 @@ export function pageForm(client: SupabaseClient, page: AdminPage | undefined, ne
     <div class="page-dialog-actions"><button class="btn btn-ghost" type="button" data-cancel>Cancelar</button>
       <button class="btn btn-primary" type="submit">Salvar página</button></div>`;
 
+  bindMediaPicker(client, form);
   const title = form.querySelector<HTMLInputElement>('[name=title]')!;
   const slug = form.querySelector<HTMLInputElement>('[name=slug]')!;
   let automatic = !page;

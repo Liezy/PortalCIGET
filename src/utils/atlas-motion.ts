@@ -21,21 +21,35 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       const targets = section.querySelectorAll<HTMLElement>(elements);
       if (!targets.length) continue;
       gsap.from(targets, {
-        y: 18,
-        duration: .55,
-        stagger: { amount: .27 },
-        ease: 'power2.out',
+        y: () => Math.min(64, window.innerWidth * .09),
+        duration: .9,
+        stagger: { amount: .4 },
+        ease: 'power3.out',
         immediateRender: false,
         clearProps: 'transform',
-        scrollTrigger: { trigger: section, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: section, start: 'top 96%', once: true },
+      });
+    }
+
+    for (const divider of home.querySelectorAll<HTMLElement>('.atlas-divider')) {
+      gsap.fromTo(divider.firstElementChild, { xPercent: -21, rotation: -17, scale: .92 }, {
+        xPercent: 22, rotation: 19, scale: 1.32, ease: 'none',
+        scrollTrigger: { trigger: divider, start: 'top bottom', end: 'bottom top', scrub: .65 },
+      });
+    }
+
+    for (const picture of home.querySelectorAll<HTMLElement>('.project-picture')) {
+      gsap.fromTo(picture, { clipPath: 'inset(0 0 14% 0 round 1.25rem)' }, {
+        clipPath: 'inset(0 0 0% 0 round 0rem)', ease: 'none',
+        scrollTrigger: { trigger: picture, start: 'top bottom', end: 'top 55%', scrub: .45 },
       });
     }
 
     const closingContours = home.querySelector('.atlas-close > .terrain-contours');
     if (closingContours) {
       gsap.from(closingContours, {
-        scale: .85,
-        rotation: -10,
+        scale: .66,
+        rotation: -27,
         ease: 'none',
         scrollTrigger: { trigger: closingContours.parentElement, start: 'top bottom', end: 'center center', scrub: true },
       });
@@ -52,6 +66,31 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
     });
   });
 
+  media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    const events = new AbortController();
+    for (const frame of home.querySelectorAll<HTMLElement>('.project-picture, .editorial-image > div')) {
+      const rotateX = gsap.quickTo(frame, 'rotationX', { duration: .45, ease: 'power3.out' });
+      const rotateY = gsap.quickTo(frame, 'rotationY', { duration: .45, ease: 'power3.out' });
+      gsap.set(frame, { transformPerspective: 900 });
+      frame.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = frame.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        rotateX((.5 - y) * 12);
+        rotateY((x - .5) * 15);
+        frame.style.setProperty('--spot-x', `${x * 100}%`);
+        frame.style.setProperty('--spot-y', `${y * 100}%`);
+      }, { signal: events.signal });
+      frame.addEventListener('pointerleave', () => { rotateX(0); rotateY(0); }, { signal: events.signal });
+      frame.classList.add('atlas-reactive-image');
+    }
+    return () => {
+      events.abort();
+      home.querySelectorAll('.atlas-reactive-image').forEach((frame) => frame.classList.remove('atlas-reactive-image'));
+    };
+  });
+
   media.add('(min-width: 52rem) and (prefers-reduced-motion: no-preference)', () => {
     const story = home.querySelector<HTMLElement>('.atlas-story')!;
     const images = [...story.querySelectorAll<HTMLElement>('.story-image')];
@@ -66,7 +105,7 @@ export function animateAtlas(home: HTMLElement, scenes: readonly { place: string
       defaults: { ease: 'none' },
     });
     images.slice(1).forEach((image, index) => {
-      timeline.fromTo(image, { scale: 1.13 }, { scale: 1, clipPath: 'inset(0% 0 0 0)', duration: .56 }, index + .58);
+      timeline.fromTo(image, { scale: 1.22 }, { scale: 1, clipPath: 'inset(0% 0 0 0)', duration: .72 }, index + .58);
     });
     timeline.to('.story-progress span', { scaleX: 1, duration: 3 }, 0);
     timeline.to('.story-frame .terrain-contours', { rotate: 14, scale: 1.18, duration: 3 }, 0);

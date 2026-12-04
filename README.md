@@ -67,9 +67,13 @@ O painel contém Visão geral, Páginas, Biblioteca de mídias e Configurações
 
 Em `/admin/paginas`, administradores podem criar, editar, publicar, despublicar, excluir e reordenar páginas. A página Início é fixa e aparece primeiro. Para reordenar, limpe a busca e os filtros e arraste a página pela alça ou use os botões de subir e descer. A exclusão também remove os blocos e recursos vinculados no banco. Arquivos do Storage continuam no bucket.
 
+Use **Conteúdo** na linha de uma página para gerenciar seus registros. Capacitações, projetos e outros catálogos podem receber cursos e recursos. Páginas editoriais podem receber textos com tópicos opcionais, definições e links para outras páginas. Ajuste a ordem e o status em cada registro. Para aparecer no portal, tanto a página quanto o registro devem estar publicados.
+
 Se o banco já estiver configurado, abra o **SQL Editor** e execute somente o conteúdo de [20261126000300_reorder_pages.sql](supabase/migrations/20261126000300_reorder_pages.sql). A migration adiciona a função de ordenação transacional, que exige perfil administrador e usa as políticas RLS existentes. Após publicar o frontend atualizado, teste a ordenação em `/admin/paginas`. A navegação pública é consultada no Supabase a cada carregamento e também atualizada em outras abas do mesmo navegador após uma alteração no painel.
 
 Para revogar o acesso, atualize o perfil para `viewer` ou remova o registro. A atribuição de perfil fica restrita a operações privilegiadas de banco. Usuários autenticados comuns têm as mesmas permissões públicas de leitura e só podem consultar o próprio perfil, quando existir. Caso o portal use Auth exclusivamente para administradores, desative novos cadastros nas configurações de Authentication do Supabase.
+
+Em **Administração → Biblioteca de mídias**, selecione uma imagem e clique em **Enviar imagem**. Os uploads ficam em `portal-public/imagens/`, disponíveis na galeria. Use **Copiar referência** para preencher o campo de imagem de páginas ou recursos.
 
 Use `portal-public` apenas para arquivos destinados à divulgação. Qualquer pessoa com a URL direta pode abrir um arquivo desse bucket, inclusive se a página que o referenciava for despublicada. A listagem pela API, uploads, alterações e exclusões exigem um perfil administrador. O bucket aceita imagens e PDF de até 20 MiB. Em registros do CMS, indique arquivos do bucket no campo `image.src` com um caminho como `storage:cursos/capa.webp`. O seed referencia as imagens já empacotadas no portal por `asset:palmas`, `asset:bananal` e `asset:jalapao`.
 

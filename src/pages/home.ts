@@ -30,6 +30,7 @@ function contours(): string {
 
 const externalArrow = `<span aria-hidden="true" class="atlas-arrow">${arrow}</span>`;
 const terrainGraphic = contours();
+const contourDivider = `<div class="atlas-divider" aria-hidden="true">${terrainGraphic}</div>`;
 
 export function renderHome(main: HTMLElement, pageRepository: PageRepository): () => void {
   const about = pageRepository.findById('about');
@@ -43,6 +44,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
   main.innerHTML = `
     <div class="atlas-home">
       ${panoramaSection(site.fullName)}
+      ${contourDivider}
 
       <section class="shell atlas-editorial" aria-labelledby="atlas-editorial-title">
         <div class="editorial-copy">
@@ -58,6 +60,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
         <div class="editorial-lines">${terrainGraphic}</div>
       </section>
 
+      ${contourDivider}
       <section class="atlas-story" aria-labelledby="atlas-story-title">
         <div class="shell">
           <h2 id="atlas-story-title">Um território, várias camadas.</h2>
@@ -99,7 +102,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
         </div>
       </section>` : ''}
 
-      ${courses ? `<section class="atlas-courses" aria-labelledby="atlas-courses-title">
+      ${courses ? `${contourDivider}<section class="atlas-courses" aria-labelledby="atlas-courses-title">
         <div class="shell course-layout">
           <div><h2 id="atlas-courses-title">Capacitações</h2><p>Percursos de estudo em geoprocessamento e análise de dados. Abra um item para consultar o conteúdo.</p>
             <a class="atlas-text-link" href="${pagePath(courses)}">Ver catálogo completo ${externalArrow}</a>
@@ -113,7 +116,7 @@ export function renderHome(main: HTMLElement, pageRepository: PageRepository): (
         </div>
       </section>` : ''}
 
-      ${projects || courses ? `<section class="atlas-close" aria-labelledby="atlas-close-title">
+      ${projects || courses ? `${contourDivider}<section class="atlas-close" aria-labelledby="atlas-close-title">
         ${terrainGraphic}
         <div class="shell">
           <h2 id="atlas-close-title">Explore os<br>catálogos</h2>

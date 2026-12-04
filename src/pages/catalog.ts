@@ -50,7 +50,7 @@ function renderDetail(main: HTMLElement, path: string, title: string, item: Item
       <section>
         <p class="catalog-label">${html(item.category)}</p>
         <h1>${html(item.title)}</h1>
-        <p class="catalog-lead">${html(item.description)}</p>
+        <p class="catalog-lead catalog-resource-description">${html(item.description)}</p>
         <dl class="catalog-facts">
           ${facts.filter(([, value]) => value).map(([label, value]) => `<div><dt>${label}</dt><dd>${html(value ?? '')}</dd></div>`).join('')}
         </dl>

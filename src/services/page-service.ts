@@ -5,7 +5,7 @@ import type { ContentImage, Course, Project } from '../types/catalog';
 import type { ContentBlock, Page, PageAction, ResourcePage } from '../types/page';
 import { getSupabaseClient, publicBucket } from './supabase';
 
-interface BlockRow {
+export interface BlockRow {
   id: string;
   kind: ContentBlock['type'];
   title: string;
@@ -14,7 +14,7 @@ interface BlockRow {
   display_order: number;
 }
 
-interface ItemRow {
+export interface ItemRow {
   id: string;
   slug: string;
   kind: 'course' | 'project';

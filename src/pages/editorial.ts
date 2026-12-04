@@ -28,7 +28,7 @@ function renderBlock(block: ContentBlock, index: number, pages: PageRepository):
   if (block.type === 'points') {
     return `<section class="shell section-space about-purpose" aria-labelledby="${id}">
       <div>${heading}${lead}</div>
-      <ul class="about-list">${block.items.map((item) => `<li>${html(item)}</li>`).join('')}</ul>
+      ${block.items.length ? `<ul class="about-list">${block.items.map((item) => `<li>${html(item)}</li>`).join('')}</ul>` : ''}
     </section>`;
   }
 

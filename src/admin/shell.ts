@@ -13,7 +13,7 @@ import { escapeHtml as html } from '../utils/html';
 export const modules = [
   { path: '/admin', label: 'Visão geral', description: 'Acompanhe as páginas dinâmicas e os recursos cadastrados.', icon: layout },
   { path: '/admin/paginas', label: 'Páginas', description: 'Gerencie os layouts, a publicação e a ordem de navegação do portal.', icon: files },
-  { path: '/admin/midias', label: 'Biblioteca de mídias', description: 'Os arquivos do portal serão organizados neste módulo.', icon: image },
+  { path: '/admin/midias', label: 'Biblioteca de mídias', description: 'Envie imagens para reutilizar nas páginas e nos cursos do portal.', icon: image },
   { path: '/admin/configuracoes', label: 'Configurações', description: 'Consulte as informações da conta conectada.', icon: settings },
 ] as const;
 

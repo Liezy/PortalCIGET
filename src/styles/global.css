@@ -83,13 +83,33 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 }
 
 .brand { display: inline-flex; align-items: center; gap: .75rem; font-size: 1.125rem; font-weight: 750; }
-.header-brands { display: flex; align-items: center; gap: .75rem; }
+.header-brands { display: flex; align-items: center; gap: .75rem; min-width: 0; flex: 1 1 0; }
+.citi-signature { min-width: 0; gap: .65rem; }
+.citi-signature > img { flex: none; object-fit: contain; }
+.citi-signature-wordmark {
+  color: #3d5948;
+  font: 600 clamp(1.9rem, 3.3vw, 2.75rem)/.9 var(--font-display);
+  letter-spacing: -.065em;
+}
+.citi-signature-name {
+  display: grid; gap: .14rem; padding-inline-start: .65rem;
+  border-inline-start: 1px solid #a9baaa;
+  color: var(--forest-deep); font-size: .76rem; font-weight: 500; line-height: 1.16;
+}
+.citi-signature-name strong { font-weight: 750; text-wrap: balance; }
 .header-university { display: block; flex: none; padding-inline-start: .75rem; border-inline-start: 1px solid var(--color-base-300); }
 .header-university img { width: 44px; height: 44px; object-fit: contain; }
-@media (max-width: 23rem) {
-  .header-brands, .header-brands .brand { gap: .4rem; }
-  .header-brands .brand { font-size: 1rem; }
-  .header-university { padding-inline-start: .4rem; }
+@media (max-width: 35rem) {
+  .header-inner { padding-block: .5rem; }
+  .header-brands { gap: .42rem; }
+  .citi-signature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .14rem .4rem; }
+  .citi-signature > img { width: 34px; height: 34px; grid-row: span 2; }
+  .citi-signature-wordmark { font-size: 1.8rem; }
+  .citi-signature-name { display: block; border: 0; padding: 0; font-size: .66rem; }
+  .citi-signature-name strong { text-wrap: wrap; }
+  .header-university { padding-inline-start: .42rem; }
+  .header-university img { width: 32px; height: 32px; }
+  .menu-button { padding-inline: .45rem; }
 }
 .menu-button svg { width: 1.125rem; height: 1.125rem; }
 
@@ -132,9 +152,11 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 .footer-university { display: inline-flex; padding: 1rem; background: #fff; }
 .footer-university img { width: 11rem; height: auto; }
 
-@media (min-width: 48rem) {
+@media (min-width: 58rem) {
   .menu-button { display: none; }
   .site-nav, .site-nav.is-open { display: flex; width: auto; gap: .2rem; }
+}
+@media (min-width: 48rem) {
   .footer-inner { grid-template-columns: 1fr auto; }
   .footer-note { grid-column: 1 / -1; }
 }

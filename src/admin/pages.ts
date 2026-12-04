@@ -5,11 +5,12 @@ import down from 'lucide/icons/chevron-down.svg?raw';
 import external from 'lucide/icons/arrow-up-right.svg?raw';
 import plus from 'lucide/icons/plus.svg?raw';
 import { AdminSessionExpired } from '../services/admin-service';
-import { deleteAdminPage, listAdminPages, reorderAdminPages, saveAdminPage, type AdminPage } from '../services/admin-pages';
+import { deleteAdminPage, listAdminPages, notifyPortalContentChanged, reorderAdminPages, saveAdminPage, type AdminPage } from '../services/admin-pages';
 import { escapeHtml as html } from '../utils/html';
 import { isReservedPageSlug } from '../utils/page-slug';
 import { icon } from './login';
 import { pageForm, statusOptions } from './page-form';
+import { openPageContent } from './page-content';
 import { layouts, statuses } from './page-labels';
 import '../styles/admin-pages.css';
 
@@ -81,6 +82,7 @@ export function renderAdminPages(client: SupabaseClient, target: HTMLElement, si
             <button type="button" class="btn btn-ghost btn-sm" data-action="down" aria-label="Descer ${html(page.title)}" ${index === pages.length - 1 ? 'disabled' : ''}>${icon(down)}</button>` : ''}
           ${publicLink}
           ${button('Editar', 'edit')}
+          ${button('Conteúdo', 'content')}
           ${button(page.status === 'published' ? 'Despublicar' : 'Publicar', 'toggle')}
           <button type="button" class="btn btn-ghost btn-sm page-delete" data-action="delete">Excluir</button>
         </div>
@@ -123,9 +125,7 @@ export function renderAdminPages(client: SupabaseClient, target: HTMLElement, si
     success.textContent = '';
     try {
       await run();
-      const channel = new BroadcastChannel('ciget:pages');
-      channel.postMessage('changed');
-      channel.close();
+      notifyPortalContentChanged();
       if (signal.aborted) return;
       if (dialog.open) dialog.close();
       success.textContent = confirmation;
@@ -228,6 +228,7 @@ export function renderAdminPages(client: SupabaseClient, target: HTMLElement, si
     const page = pages[index];
     if (!page) return;
     if (action === 'edit') edit(page);
+    if (action === 'content') openPageContent(client, page, pages, target, signal, onExpired);
     if (action === 'delete') confirmDelete(page);
     if (action === 'up' || action === 'down') move(page.id, index + (action === 'up' ? -1 : 1), action);
     if (action === 'toggle') {

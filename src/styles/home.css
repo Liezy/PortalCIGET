@@ -22,6 +22,27 @@
 .atlas-arrow svg, .atlas-action svg { width: 1.15rem; height: 1.15rem; }
 
 .terrain-contours { display: block; width: 100%; stroke: currentColor; stroke-width: 1; }
+.atlas-divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(3rem, 8vw, 7rem);
+  overflow: hidden;
+  background: #d6ed88;
+  color: #365338;
+}
+.atlas-divider > svg { position: absolute; width: min(160%, 78rem); opacity: .7; }
+.atlas-reactive-image { position: relative; }
+.atlas-reactive-image::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), #e9ffc665, transparent 48%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.atlas-reactive-image:hover::after { opacity: 1; }
 .atlas-action {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 3rem; padding: .7rem 1rem;

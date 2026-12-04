@@ -6,6 +6,7 @@ import { escapeHtml as html } from '../utils/html';
 import { renderDashboard } from './dashboard';
 import { renderAuthNotice, renderLogin } from './login';
 import { renderAdminPages } from './pages';
+import { renderMediaLibrary } from './media';
 import { modules, releaseAdminShell, renderAdminShell } from './shell';
 import '../styles/admin.css';
 
@@ -114,6 +115,8 @@ export function startAdmin(main: HTMLElement): void {
       renderDashboard(client, module, moduleRequest.signal, () => void endSession('Sua sessão expirou. Entre novamente.'));
     } else if (current?.path === '/admin/paginas') {
       renderAdminPages(client, module, moduleRequest.signal, () => void endSession('Sua sessão expirou. Entre novamente.'));
+    } else if (current?.path === '/admin/midias') {
+      renderMediaLibrary(client, module, moduleRequest.signal, () => void endSession('Sua sessão expirou. Entre novamente.'));
     } else if (current?.path === '/admin/configuracoes') {
       module.innerHTML = `<section class="admin-panel admin-module-panel"><h2>Conta conectada</h2>
         <dl class="admin-profile"><div><dt>E-mail</dt><dd>${html(admin.email ?? 'Indisponível')}</dd></div>
