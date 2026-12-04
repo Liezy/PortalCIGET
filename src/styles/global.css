@@ -148,9 +148,6 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 .footer-inner p { margin-top: .35rem; color: var(--text-on-forest); font-size: .9rem; }
 .footer-inner nav { display: flex; flex-wrap: wrap; align-content: start; gap: .8rem 1.25rem; padding-top: .6rem; font-size: .9rem; }
 .footer-inner nav a:hover { text-decoration: underline; }
-.footer-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; border-top: 1px solid var(--line-strong); padding-top: 1.15rem; }
-.footer-university { display: inline-flex; padding: 1rem; background: #fff; }
-.footer-university img { width: 11rem; height: auto; }
 
 @media (min-width: 58rem) {
   .menu-button { display: none; }
@@ -158,7 +155,6 @@ figcaption a, .atlas-hero-foot small a { text-decoration: underline; }
 }
 @media (min-width: 48rem) {
   .footer-inner { grid-template-columns: 1fr auto; }
-  .footer-note { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

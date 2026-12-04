@@ -2,7 +2,6 @@ import { site } from '../config/site';
 import { homeLink } from '../data/page-repository';
 import { navigationLinks } from './navigation';
 import mark from '../assets/logo-ciget.png';
-import universityMark from '../assets/logo-uft.png';
 
 export function renderFooter(footer: HTMLElement): void {
   footer.innerHTML = `
@@ -17,12 +16,6 @@ export function renderFooter(footer: HTMLElement): void {
       <nav aria-label="Navegação no rodapé">
         ${navigationLinks([homeLink])}
       </nav>
-      <div class="footer-note">
-        <p>${site.university.name}</p>
-        <a class="footer-university" href="${site.university.url}">
-          <img src="${universityMark}" alt="Site oficial da ${site.university.name}" width="1773" height="1215" loading="lazy">
-        </a>
-      </div>
     </div>
   `;
 }
